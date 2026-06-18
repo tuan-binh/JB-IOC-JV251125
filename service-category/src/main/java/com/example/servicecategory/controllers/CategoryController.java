@@ -24,6 +24,12 @@ public class CategoryController {
         );
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<?> findById(@PathVariable Long id) {
+        var category = categoryService.findById(id);
+        return category.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.status(404).body(null));
+    }
+
     @PostMapping
     public ResponseEntity<?> save(@RequestBody CategoryReq req) {
         return ResponseEntity.status(201).body(
